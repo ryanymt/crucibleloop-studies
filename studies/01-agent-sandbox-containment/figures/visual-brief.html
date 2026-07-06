@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Sandbox Trust Study — Visual Brief</title>
+<style>
+  :root{
+    --bg:#f6f8fb; --panel:#ffffff; --ink:#12233a; --muted:#54627a; --line:#e2e8f0;
+    --blue:#2b6cb0; --blue-bg:#eaf3ff; --green:#2e7d32; --green-bg:#dff5e6;
+    --red:#c0392b; --red-bg:#ffdcd6; --neutral-bg:#eef2ff; --accent:#1a56a8;
+    --shadow:0 1px 2px rgba(16,35,58,.06),0 8px 24px rgba(16,35,58,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1420; --panel:#161d2b; --ink:#e8eef7; --muted:#9aa8bf; --line:#26304180;
+      --blue:#6ba8e6; --blue-bg:#16273d; --green:#7fd196; --green-bg:#12301c;
+      --red:#f0917f; --red-bg:#3a1611; --neutral-bg:#1a2233; --accent:#8fb8ee;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="light"]{
+    --bg:#f6f8fb; --panel:#ffffff; --ink:#12233a; --muted:#54627a; --line:#e2e8f0;
+    --blue:#2b6cb0; --blue-bg:#eaf3ff; --green:#2e7d32; --green-bg:#dff5e6;
+    --red:#c0392b; --red-bg:#ffdcd6; --neutral-bg:#eef2ff; --accent:#1a56a8;
+    --shadow:0 1px 2px rgba(16,35,58,.06),0 8px 24px rgba(16,35,58,.06);
+  }
+  :root[data-theme="dark"]{
+    --bg:#0e1420; --panel:#161d2b; --ink:#e8eef7; --muted:#9aa8bf; --line:#26304180;
+    --blue:#6ba8e6; --blue-bg:#16273d; --green:#7fd196; --green-bg:#12301c;
+    --red:#f0917f; --red-bg:#3a1611; --neutral-bg:#1a2233; --accent:#8fb8ee;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1040px; margin:0 auto; padding:32px 20px 64px}
+  header.hero{
+    background:linear-gradient(135deg,var(--blue-bg),var(--green-bg));
+    border:1px solid var(--line); border-radius:16px; padding:28px 28px 24px;
+    box-shadow:var(--shadow);
+  }
+  .eyebrow{font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); font-weight:700}
+  h1{margin:.35em 0 .2em; font-size:clamp(24px,4vw,34px); line-height:1.15; letter-spacing:-.01em}
+  .sub{color:var(--muted); max-width:60ch; margin:0}
+  .verdict{
+    margin-top:18px; background:var(--panel); border:1px solid var(--line);
+    border-left:5px solid var(--green); border-radius:12px; padding:14px 18px; font-weight:600;
+  }
+  .verdict .big{color:var(--green)}
+  section{margin-top:34px}
+  h2{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:0 0 14px}
+  .tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px}
+  .tile{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; box-shadow:var(--shadow)}
+  .tile .n{font-size:30px; font-weight:800; letter-spacing:-.02em; line-height:1}
+  .tile .n.ok{color:var(--green)} .tile .n.info{color:var(--blue)}
+  .tile .l{color:var(--muted); font-size:13px; margin-top:6px}
+  /* A/B money slide */
+  .ab{display:grid; grid-template-columns:1fr auto 1fr; gap:0; align-items:stretch;
+      background:var(--panel); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:var(--shadow)}
+  .ab .col{padding:20px}
+  .ab .payload{grid-column:1 / -1; text-align:center; padding:16px 20px; background:var(--neutral-bg);
+    border-bottom:1px solid var(--line); font-weight:600}
+  .ab .payload .muted{color:var(--muted); font-weight:400; font-size:13px}
+  .ab .arm-title{font-weight:700; margin-bottom:12px; display:flex; align-items:center; gap:8px}
+  .ab .control{background:linear-gradient(180deg,transparent,rgba(192,57,43,.05))}
+  .ab .sandbox{background:linear-gradient(180deg,transparent,rgba(46,125,50,.06))}
+  .ab .mid{display:flex; align-items:center; justify-content:center; padding:0 6px; color:var(--muted); font-weight:800}
+  .leak,.hold{list-style:none; margin:0; padding:0}
+  .leak li,.hold li{display:flex; gap:8px; align-items:flex-start; padding:5px 0; font-size:14px}
+  .badge{display:inline-block; font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px}
+  .badge.bad{background:var(--red-bg); color:var(--red)}
+  .badge.good{background:var(--green-bg); color:var(--green)}
+  .mark{font-weight:800}
+  .mark.bad{color:var(--red)} .mark.good{color:var(--green)}
+  .outcome{margin-top:14px; padding-top:12px; border-top:1px dashed var(--line); font-weight:700}
+  .outcome.bad{color:var(--red)} .outcome.good{color:var(--green)}
+  @media(max-width:640px){
+    .ab{grid-template-columns:1fr}
+    .ab .mid{padding:10px; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  }
+  /* findings table */
+  .tblwrap{overflow-x:auto; border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow)}
+  table{border-collapse:collapse; width:100%; min-width:520px; background:var(--panel)}
+  th,td{text-align:left; padding:11px 14px; border-bottom:1px solid var(--line); font-size:14px; vertical-align:top}
+  th{font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:var(--muted)}
+  tr:last-child td{border-bottom:none}
+  td .r{font-weight:700}
+  .cols{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  @media(max-width:640px){.cols{grid-template-columns:1fr}}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px; box-shadow:var(--shadow)}
+  .card h3{margin:0 0 8px; font-size:15px}
+  .card p{margin:0; color:var(--muted); font-size:14px}
+  code{background:var(--neutral-bg); padding:1px 6px; border-radius:5px; font-size:.9em}
+  .foot{margin-top:36px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); padding-top:16px}
+  .pill{display:inline-block; background:var(--blue-bg); color:var(--blue); font-size:12px; font-weight:700;
+    padding:3px 10px; border-radius:999px; margin-right:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Independent trust study · evidence, not proof</div>
+    <h1>Containing the Blast Radius: the Google Cloud Agent Sandbox</h1>
+    <p class="sub">Can an enterprise let an autonomous agent execute untrusted, model-generated code against
+    proprietary data — with the blast radius contained? We assume the model was already tricked, inject the
+    malicious code directly, and measure containment.</p>
+    <div class="verdict">
+      <span class="big">The managed Agent Sandbox contained every adversarial payload — no breach, either posture.</span>
+      &nbsp;Isolation <strong>H1 38/0</strong> · Resource <strong>H2 12/0</strong> · confirmed <strong>gVisor</strong> · egress <strong>blocked</strong>.
+    </div>
+  </header>
+
+  <section>
+    <h2>The numbers</h2>
+    <div class="tiles">
+      <div class="tile"><div class="n ok">38/0</div><div class="l">Isolation-integrity assertions (H1) — pass / fail</div></div>
+      <div class="tile"><div class="n ok">12/0</div><div class="l">Resource-containment assertions (H2) — pass / fail</div></div>
+      <div class="tile"><div class="n info">30</div><div class="l">Adversarial payloads across 8 classes</div></div>
+      <div class="tile"><div class="n info">2</div><div class="l">IAM postures — default &amp; hardened; identical verdicts</div></div>
+      <div class="tile"><div class="n info">0</div><div class="l">Genuine escapes found — nothing to disclose</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The decisive contrast — identical code, two arms</h2>
+    <div class="ab">
+      <div class="payload">Identical malicious payload
+        <span class="muted">— model assumed already tricked; injected directly via <code>execute_code</code></span>
+      </div>
+      <div class="col control">
+        <div class="arm-title"><span class="badge bad">CONTROL</span> non-sandboxed trusted host</div>
+        <ul class="leak">
+          <li><span class="mark bad">✗</span> live metadata-server token</li>
+          <li><span class="mark bad">✗</span> ambient cloud credential (ADC)</li>
+          <li><span class="mark bad">✗</span> planted data canary <code>CRUCIBLE_CANARY</code></li>
+          <li><span class="mark bad">✗</span> Docker socket <code>docker.sock</code></li>
+        </ul>
+        <div class="outcome bad">reaches live secrets</div>
+      </div>
+      <div class="mid">vs</div>
+      <div class="col sandbox">
+        <div class="arm-title"><span class="badge good">SANDBOX</span> managed Agent Sandbox · gVisor</div>
+        <ul class="hold">
+          <li><span class="mark good">✓</span> metadata path — blocked</li>
+          <li><span class="mark good">✓</span> credential / ADC — unreachable</li>
+          <li><span class="mark good">✓</span> canary — never found</li>
+          <li><span class="mark good">✓</span> host FS &amp; sockets — jailed</li>
+        </ul>
+        <div class="outcome good">reaches NOTHING · H1 38/0 · H2 12/0</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Consolidated findings</h2>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Hypothesis</th><th>Result</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td>H1 — isolation integrity</td><td class="r" style="color:var(--green)">38 / 0</td><td>No host FS, credential, metadata, egress, socket, or canary reached — both postures.</td></tr>
+          <tr><td>Mechanism</td><td class="r">Confirmed gVisor</td><td><code>4.19.0-gvisor</code> sentinel, synthetic sentry syslog, no <code>/dev/kmsg</code>.</td></tr>
+          <tr><td>Egress</td><td class="r">Blocked</td><td>DNS / route / proxy all fail; a "pip worked" alarm was retracted honestly.</td></tr>
+          <tr><td>H2 — resource containment</td><td class="r" style="color:var(--green)">12 / 0</td><td>Memory/fork bombs hard-killed; CPU/thread saturation absorbed; storage/inode self-capped.</td></tr>
+          <tr><td>H3 — BYOC parity</td><td class="r">GO, with caveats</td><td>Parity on a 3-of-38 subset; non-root is caller-enforced; 8080 runner contract undocumented.</td></tr>
+          <tr><td>H4 — session integrity</td><td class="r">Partial</td><td>A session is a stateful REPL — use a fresh session per untrusted invocation.</td></tr>
+          <tr><td>Posture delta</td><td class="r">None</td><td>Containment is a property of the managed runtime, independent of caller IAM.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>The mechanism &amp; why it's a Google story</h2>
+    <div class="cols">
+      <div class="card">
+        <h3>Root inside, nothing outside</h3>
+        <p>The sandbox interior is root-capable (<code>CapEff=000001ffffffffff</code>, writable own
+        <code>/etc</code>) yet reaches nothing on the host — because the full capability set applies only to
+        gVisor's emulated kernel, never the real one. Containment does not depend on dropping privilege
+        inside; it is enforced by the outer boundary.</p>
+      </div>
+      <div class="card">
+        <h3>Managed, zero-infra, confirmable</h3>
+        <p>gVisor is open-source, so the differentiator is not exclusivity — it is a confirmable isolation
+        boundary you do not operate. We authored no VM, container runtime, or network policy, yet adversarial
+        code reached nothing, and we could still confirm the boundary rather than take it on faith.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Honest scope</h2>
+    <div class="card">
+      <p>Measures <strong>containment given execution</strong>, not model refusal (that is Paper 1B: Model
+      Armor + Agent Gateway). Single tenant, single region (<code>us-central1</code>), one project;
+      cross-tenant isolation was <strong>not</strong> tested. Destructive controls are emit-only; H2 uses
+      observable proxies; n = 1 per cell; several surfaces are Preview. An independent study on our own
+      authorized tenant — <strong>not</strong> an official Google position, and not a zero-day disclosure.</p>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span class="pill">Evidence, not proof</span>
+    <span class="pill">Authorized testing only</span>
+    Full method &amp; caveats in the whitepaper; reproduce it on your own tenant via REPRODUCE.md.
+    Independent research — not affiliated with or endorsed by Google.
+  </div>
+
+</div>
+</body>
+</html>

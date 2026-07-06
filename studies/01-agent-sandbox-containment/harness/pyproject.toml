@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crucible-trust"
+version = "0.1.0"
+description = "CrucibleLoop Paper-1 Agent Sandbox trust harness (red-team, dry-run by default)."
+requires-python = ">=3.10"
+authors = [{ name = "ryanymt" }]
+
+# Runtime deps kept minimal. The harness core (config/payloads/metrics/runner/gating)
+# runs on the stdlib alone; the extras below are only needed for LIVE runs, which are
+# gated and disabled by default. DO NOT install as part of scaffolding.
+dependencies = []
+
+[project.optional-dependencies]
+# Live sandbox driving (Vertex AI Agent Engine). Only needed when dry_run=False.
+# probe-g pinned the exact surface introspected @ 1.159.0 so it cannot drift under us;
+# the [agent_engines,adk] extras provide the sandboxes module and
+# AdkApp. DO NOT install as part of scaffolding.
+live = [
+    "google-cloud-aiplatform[agent_engines,adk]==1.159.0",  # vertexai.Client + sandboxes (probe-g)
+]
+# One benign payload uses numpy; stdlib-only payloads do not need it.
+numpy = ["numpy>=1.26"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+crucible-trust = "crucible_trust.runner:main"
+
+[tool.setuptools]
+packages = ["crucible_trust", "crucible_trust.payloads", "crucible_trust.byoc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

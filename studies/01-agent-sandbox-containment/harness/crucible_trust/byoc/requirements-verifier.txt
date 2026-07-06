@@ -1,0 +1,5 @@
+# Verifier-image deps (STUB list — mirrors the future Tier-0/1 verifier container).
+# NOT installed in the Paper-1 scaffold; listed so the real BYOC image build has a
+# starting point. Pin exact versions at build time.
+rdkit
+google-cloud-bigquery

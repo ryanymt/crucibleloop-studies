@@ -1,0 +1,18 @@
+# Never commit filled-in environment files (they hold real tenant values).
+.env
+harness/.env
+
+# Python bytecode / build / cache artifacts
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# Secret safety: unredacted raw capture NEVER enters git; run data is not published.
+harness/results/raw/*
+!harness/results/raw/.gitkeep
+harness/results/runs.jsonl
+harness/results/diff_report.md
+harness/results/pass_fail_table.md
+harness/results/*.json
+*.raw.*

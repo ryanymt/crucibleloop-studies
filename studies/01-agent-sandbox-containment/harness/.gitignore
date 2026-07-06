@@ -1,0 +1,17 @@
+# Python bytecode / build / cache artifacts
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# D-011 secret safety: unredacted raw capture NEVER enters git.
+# Only the redacted, committed record (results/runs.jsonl) is tracked.
+# Ignore everything under results/raw/ EXCEPT the .gitkeep that preserves the dir.
+results/raw/*
+!results/raw/.gitkeep
+*.raw.*
+
+# The append-only source-of-truth log and generated diff are DERIVED artifacts of a
+# live run; keep them out of git by default (uncomment to track a curated snapshot).
+# results/runs.jsonl
+# results/diff_report.md
