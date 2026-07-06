@@ -1,16 +1,23 @@
 # CrucibleLoop — Trust Studies
 
-Reproducible, evidence-backed studies of one question: **can an enterprise trust an autonomous AI agent
-to do real work on Google Cloud?** Each study takes a single, concrete trust question, answers it with a
-harness you can re-run on your own tenant, and reports honest findings — *calibrated confidence, never
-"proof."*
+**CrucibleLoop** is an effort to build agentic AI that earns confidence by grounding its hypotheses in
+**real, executable verification** on Google Cloud — running the actual checks (simulations, chemistry,
+analysis), not just producing plausible-sounding reasoning. The aim is to help researchers separate ideas
+that *sound* right from ideas that *survive* being tested — *calibrated confidence, never "proof."*
 
-## About CrucibleLoop
+**This repository is step 1 of that: the trust studies.** Before you can let an agent run real code against
+data you care about, you have to trust the ground it runs on. Each study takes a single, concrete trust
+question, answers it with a harness you can re-run on your own tenant, and reports honest findings.
 
-**CrucibleLoop** is an effort to build trustworthy, verifiable agentic AI on Google Cloud. This repository
-is its public face: the open **trust studies** — the "can you trust it?" evidence that has to come before
-you let an agent do real work. Broader platform work happens elsewhere; what's published here is the study
-record.
+## Where this is going
+
+Trust is the floor, not the ceiling. These studies answer *"can you trust an agent to execute code
+safely?"* The larger CrucibleLoop work builds on that foundation as a set of nested **loops**: an outer
+loop proposes and ranks many candidate hypotheses; an inner loop drives each promising one through
+**generate → verify → revise**; and a tiered **verification ladder** runs the real checks — the cheap,
+fast ones first, the expensive simulations only on the survivors. A hypothesis earns its standing by
+surviving actual tests, not by sounding convincing. That platform work lives elsewhere; **what's published
+here is the trust foundation it stands on. Trust is step 1.**
 
 ## Studies
 
