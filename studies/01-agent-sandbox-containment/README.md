@@ -51,6 +51,15 @@ See [`DISCLAIMER.md`](../../DISCLAIMER.md).
 - **[Harness](harness/)** — the open test harness (payload matrix, A/B control rig, black-box recorder).
 - **[REPRODUCE.md](REPRODUCE.md)** — run the whole thing against your own tenant.
 
+## Evidence & what's *not* in this repo
+
+The findings here are distilled from a detailed internal record. The **step-by-step probe runs and their raw
+captured outputs** — the primary evidence — are **not** included in this public repo: those captures contain
+**tenant-specific identifiers** (project IDs, service-agent emails, resource names) that must not be public.
+What *is* published is enough to **reproduce** the study and generate your *own* evidence — the open
+[`harness/`](harness/), its [output schema](harness/results/README.md), and [`REPRODUCE.md`](REPRODUCE.md).
+The harness's redacted, per-row content-hashed `runs.jsonl` is the shareable evidence format.
+
 ## Headline findings
 
 | Hypothesis | Result |

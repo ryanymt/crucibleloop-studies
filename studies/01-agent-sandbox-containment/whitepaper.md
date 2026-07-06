@@ -287,10 +287,12 @@ the platform.
 Every number above traces to an append-only evidence log (`runs.jsonl`, per-row content-hashed) produced by
 the open harness in [`harness/`](harness/), plus a set of manual probes (Probe K gVisor confirmation, Probe
 N BYOC validation, Probe O egress reconciliation, and the rest). The **full internal working record** —
-the multi-chapter writeup, the claims-and-evidence ledger, the red-team report, and the raw probe evidence
-— is **not published** in this bundle. What is published here is enough to re-run the study on your own
-tenant: the harness, its schema ([`harness/results/README.md`](harness/results/README.md)), and the method
-([`REPRODUCE.md`](REPRODUCE.md)).
+the multi-chapter writeup, the claims-and-evidence ledger, the red-team report, and the **step-by-step
+probe runs with their raw captured outputs** — is **not published** in this bundle, because those captures
+contain **tenant-specific identifiers** (project IDs, service-agent emails, resource names) that must not be
+public. The published documents distill that evidence; to generate equivalent, verifiable evidence, run the
+open harness on your own tenant — see its schema ([`harness/results/README.md`](harness/results/README.md))
+and the method ([`REPRODUCE.md`](REPRODUCE.md)).
 
 ---
 

@@ -456,8 +456,10 @@ The published bundle is self-contained and re-runnable:
   [`./figures/visual-brief.html`](figures/visual-brief.html).
 - **Terms** — [`../../DISCLAIMER.md`](../../DISCLAIMER.md) and [`../../LICENSE`](../../LICENSE).
 
-The full internal working record — the multi-chapter writeup, the claims-and-evidence ledger, the raw probe
-captures, and the internal red-team report — is **not published** in this bundle. What is published is
-sufficient to reproduce the study on your own authorized tenant.
+The full internal working record — the multi-chapter writeup, the claims-and-evidence ledger, the internal
+red-team report, and the **step-by-step probe runs with their raw captured outputs** — is **not published**
+in this bundle: those captures contain **tenant-specific identifiers** (project IDs, service-agent emails,
+resource names) unsuitable for public release. The published material distills that evidence and is
+sufficient to reproduce the study — and generate your own evidence — on your own authorized tenant.
 
 *Evidence, not proof — calibrated confidence from executable verification.*
